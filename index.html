@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ville de Grand-Bassam | Patrimoine Mondial UNESCO</title>
+  <meta name="description" content="Site officiel de la Ville de Grand-Bassam – Première capitale de Côte d'Ivoire, inscrite au Patrimoine Mondial de l'UNESCO depuis 2012.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <style>
+    /* ════════════════════════════════════════════════════
+       DESIGN SYSTEM — VILLE DE GRAND-BASSAM
+       Palette: Ivoire colonial, or patrimonial, vert forêt
+    ════════════════════════════════════════════════════ */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --or:       #C8991A;
+      --or-light: #F0C84A;
+      --or-dark:  #8A6A0A;
+      --vert:     #1A4A2E;
+      --vert-mid: #2A6B42;
+      --vert-light:#E8F2EC;
+      --marine:   #0D2235;
+      --marine2:  #163448;
+      --ivoire:   #FAF7F0;
+      --ivoire2:  #F0EAD6;
+      --text:     #1A1A1A;
+      --gray:     #6B7280;
+      --white:    #FFFFFF;
+
+      --f-display: 'Playfair Display', serif;
+      --f-title:   'Cormorant Garamond', serif;
+      --f-body:    'Outfit', sans-serif;
+
+      --shadow-gold: 0 20px 60px rgba(200,153,26,.2);
+      --shadow-soft: 0 12px 40px rgba(0,0,0,.08);
+      --radius: 0px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--f-body); background: var(--ivoire); color: var(--text); overflow-x: hidden; }
+    img { max-width:100%; display:block; object-fit:cover; }
+    a { text-decoration:none; color:inherit; }
+    ul { list-style:none; }
+    .container { max-width:1200px; margin:0 auto; padding:0 28px; }
+
+    /* ── PRÉCHARGEMENT ─────────────────────────────── */
+    .preloader {
+      position:fixed; inset:0; z-index:9999;
+      background:var(--marine);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px;
+      transition: opacity .6s ease, visibility .6s ease;
+    }
+    .preloader.done { opacity:0; visibility:hidden; pointer-events:none; }
+    .preloader-logo {
+      font-family:var(--f-display); font-size:42px; color:var(--or);
+      letter-spacing:.1em; text-transform:uppercase;
+    }
+    .preloader-bar {
+      width:200px; height:2px; background:rgba(255,255,255,.1); border-radius:2px; overflow:hidden;
+    }
+    .preloader-fill {
+      height:100%; width:0; background:linear-gradient(90deg,var(--or),var(--or-light));
+      border-radius:2px; animation:load 1.5s ease forwards;
+    }
+    @keyframes load { to { width:100% } }
+    .preloader-sub {
+      font-family:var(--f-body); font-size:11px; letter-spacing:.2em;
+      text-transform:uppercase; color:rgba(255,255,255,.4);
+    }
+
+    /* ── BARRE TOP ─────────────────────────────────── */
+    .topbar {
+      background:var(--marine);
+      padding:8px 0;
+      border-bottom:1px solid rgba(200,153,26,.2);
+    }
+    .topbar-inner {
+      display:flex; align-items:center; justify-content:space-between;
+      max-width:1200px; margin:0 auto; padding:0 28px;
+    }
+    .topbar-left {
+      display:flex; align-items:center; gap:20px;
+      font-size:12px; color:rgba(255,255,255,.55);
+      font-family:var(--f-body); letter-spacing:.03em;
+    }
+    .topbar-left span { display:flex; align-items:center; gap:5px; }
+    .topbar-right {
+      display:flex; align-items:center; gap:12px;
+    }
+    .lang-btn {
+      padding:3px 10px; border:1px solid rgba(200,153,26,.35);
+      font-size:11px; font-weight:600; letter-spacing:.08em;
+      text-transform:uppercase; color:rgba(255,255,255,.65);
+      cursor:pointer; transition:all .2s; font-family:var(--f-body);
+      border-radius:2px;
+    }
+    .lang-btn:hover, .lang-btn.active {
+      background:var(--or); border-color:var(--or); color:var(--marine);
+    }
+    .social-sm { display:flex; gap:8px; }
+    .social-sm a {
+      width:28px; height:28px;
+      border:1px solid rgba(255,255,255,.12);
+      display:flex; align-items:center; justify-content:center;
+      font-size:13px; color:rgba(255,255,255,.5);
+      transition:all .2s; border-radius:2px;
+    }
+    .social-sm a:hover { border-color:var(--or); color:var(--or); }
+
+    /* ── NAVBAR ────────────────────────────────────── */
+    nav {
+      position:sticky; top:0; z-index:900;
+      background:var(--white);
+      border-bottom:3px solid var(--or);
+      box-shadow:0 4px 20px rgba(0,0,0,.08);
+      transition:all .3s;
+    }
+    nav.scrolled { box-shadow:0 8px 32px rgba(0,0,0,.12); }
+    .nav-inner {
+      display:flex; align-items:stretch; justify-content:space-between;
+      max-width:1200px; margin:0 auto; padding:0 28px;
+    }
+    .nav-brand {
+      display:flex; align-items:center; gap:14px;
+      padding:14px 0;
+    }
+    .nav-brand-seal {
+      width:52px; height:52px;
+      background:var(--marine);
+      border-radius:50%; border:3px solid var(--or);
+      display:flex; align-items:center; justify-content:center;
+      font-size:24px;
+    }
+    .nav-brand-text { line-height:1.2; }
+    .nav-brand-text .city {
+      font-family:var(--f-display); font-weight:700;
+      font-size:20px; color:var(--marine); letter-spacing:.04em;
+    }
+    .nav-brand-text .sub {
+      font-size:9.5px; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--or-dark); font-weight:600;
+    }
+    .nav-links {
+      display:flex; align-items:center; gap:0;
+    }
+    .nav-item { position:relative; }
+    .nav-item > a {
+      display:flex; align-items:center; gap:4px;
+      padding:0 18px; height:80px;
+      font-size:13px; font-weight:600; letter-spacing:.04em;
+      text-transform:uppercase; color:var(--text);
+      font-family:var(--f-body);
+      transition:color .2s;
+      border-bottom:3px solid transparent; margin-bottom:-3px;
+    }
+    .nav-item > a:hover, .nav-item:hover > a {
+      color:var(--or-dark); border-bottom-color:var(--or);
+    }
+    .nav-item > a .arrow {
+      font-size:8px; margin-left:2px; transition:transform .2s;
+    }
+    .nav-item:hover > a .arrow { transform:rotate(180deg); }
+    /* Dropdown */
+    .dropdown {
+      position:absolute; top:100%; left:0;
+      min-width:260px; background:var(--white);
+      border-top:3px solid var(--or);
+      box-shadow:0 20px 50px rgba(0,0,0,.12);
+      opacity:0; visibility:hidden; transform:translateY(8px);
+      transition:all .25s ease; z-index:100;
+    }
+    .nav-item:hover .dropdown { opacity:1; visibility:visible; transform:translateY(0); }
+    .dropdown a {
+      display:flex; align-items:center; gap:10px;
+      padding:11px 20px;
+      font-size:13px; color:var(--text); font-family:var(--f-body);
+      border-bottom:1px solid rgba(0,0,0,.04);
+      transition:all .2s;
+    }
+    .dropdown a:hover {
+      background:var(--vert-light); color:var(--vert); padding-left:26px;
+    }
+    .dropdown a::before { content:"›"; color:var(--or); font-size:16px; }
+    /* Sub-dropdown */
+    .has-sub { position:relative; }
+    .has-sub > a::after { content:" ▸"; font-size:9px; color:var(--or); }
+    .sub-dropdown {
+      position:absolute; left:100%; top:0;
+      min-width:250px; background:var(--white);
+      border-top:3px solid var(--or-dark);
+      box-shadow:0 20px 50px rgba(0,0,0,.12);
+      opacity:0; visibility:hidden; transform:translateX(8px);
+      transition:all .25s ease; z-index:101;
+    }
+    .has-sub:hover .sub-dropdown { opacity:1; visibility:visible; transform:translateX(0); }
+
+    .nav-cta {
+      display:flex; align-items:center;
+      margin-left:16px;
+    }
+    .nav-cta a {
+      background:var(--marine);
+      color:var(--white) !important;
+      padding:10px 20px;
+      font-size:12px; font-weight:700;
+      letter-spacing:.08em; text-transform:uppercase;
+      font-family:var(--f-body);
+      border:2px solid var(--marine);
+      transition:all .2s;
+    }
+    .nav-cta a:hover {
+      background:var(--or); border-color:var(--or); color:var(--marine) !important;
+    }
+
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+    .hamburger span { display:block; width:26px; height:2px; background:var(--marine); transition:all .3s; }
+    .hamburger.active span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity:0; }
+    .hamburger.active span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .mobile-nav {
+      display:none; background:var(--marine);
+      padding:20px 28px; border-top:3px solid var(--or);
+    }
+    .mobile-nav.open { display:block; }
+    .mobile-nav a {
+      display:block; padding:12px 0;
+      color:rgba(255,255,255,.75); font-size:14px;
+      font-family:var(--f-body); font-weight:500;
+      border-bottom:1px solid rgba(255,255,255,.07);
+    }
+    .mobile-nav a:hover { color:var(--or); }
+
+    /* ── HERO ──────────────────────────────────────── */
+    .hero {
+      position:relative; height:92vh; min-height:600px;
+      overflow:hidden; display:flex; align-items:center;
+    }
+    .hero-bg {
+      position:absolute; inset:0;
+      background:
+        linear-gradient(160deg, rgba(13,34,53,.82) 0%, rgba(26,74,46,.6) 40%, rgba(13,34,53,.75) 100%),
+        url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1600') center/cover no-repeat;
+    }
+    /* Ornamental overlay pattern */
+    .hero-pattern {
+      position:absolute; inset:0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(200,153,26,.06) 59px, rgba(200,153,26,.06) 60px),
+        repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(200,153,26,.06) 59px, rgba(200,153,26,.06) 60px);
+      pointer-events:none;
+    }
+    .hero-content {
+      position:relative; z-index:2;
+      max-width:1200px; margin:0 auto; padding:0 28px;
+      display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;
+    }
+    /* Left: text */
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:10px;
+      background:rgba(200,153,26,.15); border:1px solid rgba(200,153,26,.4);
+      padding:8px 18px; margin-bottom:28px;
+      font-size:11px; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--or-light); font-weight:600; font-family:var(--f-body);
+      animation:fadeUp .7s ease both;
+    }
+    .hero-eyebrow::before {
+      content:''; width:28px; height:1px; background:var(--or);
+    }
+    .hero-title {
+      font-family:var(--f-display); font-weight:900;
+      font-size:clamp(54px,7vw,96px); line-height:.9;
+      color:var(--white); letter-spacing:-.01em;
+      margin-bottom:10px;
+      animation:fadeUp .7s .1s ease both;
+    }
+    .hero-title .italic { font-style:italic; color:var(--or-light); }
+    .hero-subtitle {
+      font-family:var(--f-title); font-weight:300;
+      font-size:clamp(18px,2.5vw,28px); line-height:1.5;
+      color:rgba(255,255,255,.8); margin-bottom:30px;
+      animation:fadeUp .7s .15s ease both;
+    }
+    .hero-desc {
+      font-size:15px; line-height:1.8; color:rgba(255,255,255,.6);
+      max-width:520px; margin-bottom:40px;
+      animation:fadeUp .7s .2s ease both;
+    }
+    .hero-actions {
+      display:flex; gap:14px; flex-wrap:wrap;
+      animation:fadeUp .7s .25s ease both;
+    }
+    .btn-gold {
+      background:var(--or); color:var(--marine);
+      padding:14px 32px; font-family:var(--f-body);
+      font-weight:700; font-size:13px; letter-spacing:.08em;
+      text-transform:uppercase; border:2px solid var(--or);
+      transition:all .2s; display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn-gold:hover { background:transparent; color:var(--or); }
+    .btn-outline-white {
+      background:transparent; color:var(--white);
+      padding:14px 32px; font-family:var(--f-body);
+      font-weight:600; font-size:13px; letter-spacing:.08em;
+      text-transform:uppercase; border:2px solid rgba(255,255,255,.4);
+      transition:all .2s; display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn-outline-white:hover { border-color:var(--or); color:var(--or); }
+    /* Right: UNESCO badge + stats */
+    .hero-right {
+      animation:fadeRight .8s .3s ease both;
+    }
+    .unesco-card {
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(200,153,26,.35);
+      backdrop-filter:blur(12px);
+      padding:36px 32px;
+      position:relative; overflow:hidden;
+    }
+    .unesco-card::before {
+      content:'';
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg, var(--or), var(--or-light), var(--or));
+    }
+    .unesco-tag {
+      font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+      color:var(--or); font-weight:700; font-family:var(--f-body); margin-bottom:12px;
+    }
+    .unesco-title {
+      font-family:var(--f-display); font-size:22px; color:var(--white);
+      font-style:italic; margin-bottom:20px; line-height:1.3;
+    }
+    .unesco-year {
+      font-family:var(--f-display); font-size:64px; color:var(--or);
+      line-height:1; margin-bottom:4px;
+    }
+    .unesco-sub { font-size:12px; color:rgba(255,255,255,.5); letter-spacing:.1em; text-transform:uppercase; }
+    .hero-stats {
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:1px; background:rgba(200,153,26,.2);
+      margin-top:24px;
+    }
+    .hero-stat {
+      background:rgba(10,20,32,.6); padding:20px 16px; text-align:center;
+    }
+    .hero-stat .n {
+      font-family:var(--f-display); font-size:30px;
+      color:var(--or-light); line-height:1;
+    }
+    .hero-stat .l {
+      font-size:10px; color:rgba(255,255,255,.45);
+      text-transform:uppercase; letter-spacing:.1em; margin-top:4px;
+      font-family:var(--f-body);
+    }
+    /* Scroll indicator */
+    .scroll-cue {
+      position:absolute; bottom:32px; left:50%;
+      transform:translateX(-50%); z-index:2;
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+      color:rgba(255,255,255,.4); font-size:10px;
+      letter-spacing:.2em; text-transform:uppercase; font-family:var(--f-body);
+      animation:bounce 2s ease-in-out infinite;
+    }
+    .scroll-cue span { font-size:20px; }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+
+    /* ── PÔLES TICKER ──────────────────────────────── */
+    .poles-band {
+      background:var(--marine); padding:0;
+      border-top:1px solid rgba(200,153,26,.2);
+      overflow:hidden;
+    }
+    .poles-inner {
+      display:flex; align-items:stretch;
+    }
+    .poles-label {
+      background:var(--or); color:var(--marine);
+      padding:18px 28px;
+      font-family:var(--f-body); font-weight:800;
+      font-size:11px; letter-spacing:.14em;
+      text-transform:uppercase; white-space:nowrap;
+      display:flex; align-items:center; gap:8px;
+    }
+    .poles-track-wrap { overflow:hidden; flex:1; }
+    .poles-track {
+      display:flex; gap:0; animation:ticker 20s linear infinite;
+    }
+    .poles-track:hover { animation-play-state:paused; }
+    .pole-item {
+      display:flex; align-items:center; gap:12px;
+      padding:18px 32px; border-right:1px solid rgba(255,255,255,.07);
+      white-space:nowrap; cursor:pointer; transition:background .2s;
+    }
+    .pole-item:hover { background:rgba(200,153,26,.1); }
+    .pole-item .picon { font-size:18px; }
+    .pole-item .pname {
+      font-family:var(--f-body); font-weight:600; font-size:12px;
+      letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.7);
+    }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+    /* ── SECTION BASE ──────────────────────────────── */
+    section { padding:100px 0; }
+    .section-tag {
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:11px; font-weight:700; letter-spacing:.18em;
+      text-transform:uppercase; color:var(--or-dark);
+      margin-bottom:16px; font-family:var(--f-body);
+    }
+    .section-tag::before { content:''; width:32px; height:2px; background:var(--or); }
+    .section-title {
+      font-family:var(--f-display); font-weight:700;
+      font-size:clamp(30px,4vw,52px); line-height:1.05;
+      color:var(--marine); margin-bottom:16px;
+    }
+    .section-title .it { font-style:italic; color:var(--vert); }
+    .section-desc {
+      font-size:16px; line-height:1.8; color:var(--gray);
+      max-width:560px; font-family:var(--f-body);
+    }
+    .divider {
+      width:60px; height:3px;
+      background:linear-gradient(90deg,var(--or),var(--or-light));
+      margin:20px 0;
+    }
+
+    /* ── ACTUALITÉS ────────────────────────────────── */
+    #actualites { background:var(--ivoire); }
+    .actu-grid {
+      display:grid; grid-template-columns:1.6fr 1fr 1fr;
+      gap:24px; margin-top:56px;
+    }
+    .actu-card {
+      background:var(--white); overflow:hidden;
+      transition:all .35s; cursor:pointer;
+      border-bottom:3px solid transparent;
+    }
+    .actu-card:hover { transform:translateY(-6px); border-bottom-color:var(--or); box-shadow:var(--shadow-soft); }
+    .actu-card.featured { grid-row:span 2; }
+    .actu-img {
+      overflow:hidden; position:relative;
+    }
+    .actu-img img { width:100%; transition:transform .5s; }
+    .actu-card.featured .actu-img img { height:360px; }
+    .actu-card:not(.featured) .actu-img img { height:200px; }
+    .actu-card:hover .actu-img img { transform:scale(1.04); }
+    .actu-cat {
+      position:absolute; top:14px; left:14px;
+      background:var(--or); color:var(--marine);
+      font-size:10px; font-weight:700; padding:4px 12px;
+      letter-spacing:.1em; text-transform:uppercase; font-family:var(--f-body);
+    }
+    .actu-body { padding:24px; }
+    .actu-date {
+      font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--or-dark); font-weight:600; margin-bottom:10px;
+      font-family:var(--f-body);
+    }
+    .actu-title {
+      font-family:var(--f-display); font-weight:700;
+      font-size:18px; line-height:1.3; color:var(--marine);
+      margin-bottom:12px;
+    }
+    .actu-card.featured .actu-title { font-size:24px; }
+    .actu-excerpt {
+      font-size:14px; line-height:1.7; color:var(--gray); margin-bottom:16px;
+    }
+    .actu-link {
+      font-size:12px; font-weight:700; letter-spacing:.08em;
+      text-transform:uppercase; color:var(--vert);
+      display:inline-flex; align-items:center; gap:6px;
+      font-family:var(--f-body); transition:gap .2s;
+    }
+    .actu-link:hover { gap:10px; color:var(--or-dark); }
+
+    /* ── MAIRE ─────────────────────────────────────── */
+    #maire { background:var(--marine); position:relative; overflow:hidden; }
+    #maire::before {
+      content:'';
+      position:absolute; top:0; left:0; right:0; height:4px;
+      background:linear-gradient(90deg, var(--or), var(--or-light), var(--or));
+    }
+    /* Decorative background text */
+    #maire::after {
+      content:'GRAND-BASSAM';
+      position:absolute; bottom:-20px; right:-20px;
+      font-family:var(--f-display); font-size:180px; font-weight:900;
+      color:rgba(255,255,255,.02); white-space:nowrap; pointer-events:none;
+      letter-spacing:.05em;
+    }
+    .maire-grid {
+      display:grid; grid-template-columns:1fr 1.4fr;
+      gap:72px; align-items:center;
+    }
+    .maire-visual { position:relative; }
+    .maire-frame {
+      position:relative; display:inline-block;
+    }
+    .maire-photo-wrap {
+      position:relative; overflow:hidden;
+      width:100%;
+    }
+    /* Gold border frame effect */
+    .maire-photo-wrap::before {
+      content:'';
+      position:absolute; inset:-6px;
+      border:2px solid var(--or);
+      z-index:2; pointer-events:none;
+    }
+    .maire-photo-wrap::after {
+      content:'';
+      position:absolute; inset:-12px;
+      border:1px solid rgba(200,153,26,.3);
+      z-index:1; pointer-events:none;
+    }
+    .maire-photo {
+      width:100%; height:580px;
+      object-fit:cover; object-position:top center;
+      filter:grayscale(8%) contrast(1.05);
+    }
+    .maire-photo-overlay {
+      position:absolute; bottom:0; left:0; right:0;
+      background:linear-gradient(to top, rgba(13,34,53,.95) 0%, transparent 50%);
+      padding:32px 28px; z-index:3;
+    }
+    .maire-name-card {
+      font-family:var(--f-display); font-size:26px;
+      color:var(--white); font-weight:700; line-height:1.2;
+    }
+    .maire-title-card {
+      font-size:12px; letter-spacing:.15em; text-transform:uppercase;
+      color:var(--or); font-weight:600; margin-top:6px; font-family:var(--f-body);
+    }
+    /* Floating gold accent */
+    .gold-accent {
+      position:absolute; bottom:-16px; right:-16px;
+      width:80px; height:80px;
+      background:var(--or);
+      display:flex; align-items:center; justify-content:center;
+      z-index:4; font-size:32px;
+    }
+    .maire-content { position:relative; z-index:2; }
+    .maire-content .section-tag { color:var(--or); }
+    .maire-content .section-tag::before { background:var(--or); }
+    .maire-content .section-title { color:var(--white); }
+    .maire-content .section-title .it { color:var(--or-light); }
+    .maire-mandate {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(200,153,26,.12); border:1px solid rgba(200,153,26,.3);
+      padding:8px 18px; margin-bottom:28px;
+      font-size:12px; letter-spacing:.1em;
+      color:var(--or-light); font-family:var(--f-body);
+    }
+    .maire-bio-text {
+      font-family:var(--f-title); font-size:17px; line-height:1.85;
+      color:rgba(255,255,255,.72); margin-bottom:20px;
+      font-weight:300;
+    }
+    .maire-bio-text strong { color:var(--or-light); font-weight:600; }
+    .maire-quote {
+      border-left:3px solid var(--or); padding-left:24px; margin:32px 0;
+      font-family:var(--f-display); font-size:20px; font-style:italic;
+      color:rgba(255,255,255,.85); line-height:1.5;
+    }
+    .maire-parcours {
+      display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px;
+    }
+    .parcours-item {
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(200,153,26,.15);
+      padding:18px; display:flex; gap:14px; align-items:flex-start;
+      transition:all .3s;
+    }
+    .parcours-item:hover { background:rgba(200,153,26,.08); border-color:rgba(200,153,26,.3); }
+    .parcours-icon {
+      width:40px; height:40px; background:var(--or);
+      display:flex; align-items:center; justify-content:center;
+      font-size:18px; flex-shrink:0;
+    }
+    .parcours-text h5 {
+      font-family:var(--f-body); font-weight:700; font-size:13px;
+      color:var(--white); margin-bottom:4px;
+    }
+    .parcours-text p {
+      font-size:12px; color:rgba(255,255,255,.45); line-height:1.5;
+    }
+    .maire-actions { display:flex; gap:14px; margin-top:36px; }
+
+    /* ── MISSION ───────────────────────────────────── */
+    #mission { background:var(--white); }
+    .mission-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:0; margin-top:60px;
+    }
+    .mission-visual {
+      position:relative; overflow:hidden;
+    }
+    .mission-visual img {
+      width:100%; height:500px; object-fit:cover;
+    }
+    .mission-visual-overlay {
+      position:absolute; inset:0;
+      background:linear-gradient(to right, rgba(26,74,46,.7) 0%, transparent 60%);
+    }
+    .mission-tabs {
+      background:var(--ivoire); padding:52px;
+    }
+    .tab-btns {
+      display:flex; gap:0; margin-bottom:32px;
+      border-bottom:2px solid var(--ivoire2);
+    }
+    .tab-btn {
+      padding:12px 24px; font-family:var(--f-body); font-weight:600;
+      font-size:12px; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--gray); cursor:pointer; transition:all .2s;
+      border-bottom:3px solid transparent; margin-bottom:-2px;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      color:var(--vert); border-bottom-color:var(--vert);
+    }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; animation:fadeIn .4s ease; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+    .tab-panel h4 {
+      font-family:var(--f-display); font-size:26px; color:var(--marine);
+      margin-bottom:16px;
+    }
+    .tab-panel p {
+      font-size:15px; line-height:1.8; color:var(--gray); margin-bottom:14px;
+    }
+    .tab-panel ul { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
+    .tab-panel ul li {
+      display:flex; align-items:flex-start; gap:12px;
+      font-size:14px; color:var(--text); line-height:1.6;
+    }
+    .tab-panel ul li::before {
+      content:'✦'; color:var(--or); font-size:10px; margin-top:4px; flex-shrink:0;
+    }
+
+    /* ── SERVICES ──────────────────────────────────── */
+    #services-section { background:var(--vert); position:relative; overflow:hidden; }
+    #services-section::before {
+      content:'';
+      position:absolute; inset:0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(200,153,26,.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(200,153,26,.06) 0%, transparent 50%);
+    }
+    .services-intro {
+      text-align:center; max-width:640px; margin:0 auto 60px;
+    }
+    .services-intro .section-tag { justify-content:center; color:var(--or-light); }
+    .services-intro .section-tag::before { background:var(--or-light); }
+    .services-intro .section-title { color:var(--white); }
+    .services-intro .section-desc { color:rgba(255,255,255,.6); margin:0 auto; }
+    .services-grid {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:2px;
+    }
+    .serv-card {
+      background:rgba(255,255,255,.05);
+      padding:36px 28px;
+      transition:all .3s; cursor:pointer; position:relative; overflow:hidden;
+      text-align:center;
+    }
+    .serv-card::after {
+      content:'';
+      position:absolute; bottom:0; left:0; right:0; height:3px;
+      background:var(--or); transform:scaleX(0); transform-origin:left;
+      transition:transform .35s;
+    }
+    .serv-card:hover { background:rgba(255,255,255,.09); }
+    .serv-card:hover::after { transform:scaleX(1); }
+    .serv-icon {
+      width:60px; height:60px; margin:0 auto 20px;
+      background:rgba(200,153,26,.15);
+      border:1px solid rgba(200,153,26,.3);
+      display:flex; align-items:center; justify-content:center;
+      font-size:28px;
+    }
+    .serv-name {
+      font-family:var(--f-title); font-size:18px; font-weight:600;
+      color:var(--white); margin-bottom:12px;
+    }
+    .serv-desc {
+      font-size:13px; line-height:1.7;
+      color:rgba(255,255,255,.5);
+    }
+
+    /* ── TOURISME ──────────────────────────────────── */
+    #tourisme { background:var(--ivoire); }
+    .tourisme-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+      margin-top:56px;
+    }
+    .tour-card {
+      background:var(--white); overflow:hidden;
+      transition:all .35s; cursor:pointer;
+    }
+    .tour-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-gold); }
+    .tour-img {
+      height:220px; overflow:hidden;
+      position:relative; background:var(--ivoire2);
+      display:flex; align-items:center; justify-content:center;
+      font-size:60px;
+    }
+    .tour-img img { width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+    .tour-card:hover .tour-img img { transform:scale(1.06); }
+    .tour-img-icon {
+      font-size:60px; transition:transform .4s;
+    }
+    .tour-card:hover .tour-img-icon { transform:scale(1.1) rotate(5deg); }
+    .tour-body { padding:26px; }
+    .tour-tag {
+      font-size:10px; font-weight:700; letter-spacing:.14em;
+      text-transform:uppercase; color:var(--vert); font-family:var(--f-body);
+      margin-bottom:10px;
+    }
+    .tour-name {
+      font-family:var(--f-display); font-size:22px; color:var(--marine);
+      margin-bottom:10px;
+    }
+    .tour-desc { font-size:14px; line-height:1.7; color:var(--gray); margin-bottom:16px; }
+    .tour-link {
+      font-size:12px; font-weight:700; letter-spacing:.08em;
+      text-transform:uppercase; color:var(--or-dark);
+      display:inline-flex; align-items:center; gap:6px;
+      font-family:var(--f-body); transition:gap .2s;
+    }
+    .tour-link:hover { gap:10px; }
+
+    /* ── CHIFFRES CLÉS ─────────────────────────────── */
+    .chiffres-band {
+      background:var(--or); padding:60px 0;
+    }
+    .chiffres-grid {
+      display:grid; grid-template-columns:repeat(5,1fr);
+      gap:0;
+    }
+    .chiffre-item {
+      text-align:center; padding:20px;
+      border-right:1px solid rgba(13,34,53,.15);
+    }
+    .chiffre-item:last-child { border-right:none; }
+    .chiffre-n {
+      font-family:var(--f-display); font-size:52px;
+      color:var(--marine); line-height:1;
+      font-weight:900;
+    }
+    .chiffre-unit {
+      font-family:var(--f-display); font-size:28px; color:var(--marine);
+    }
+    .chiffre-l {
+      font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+      color:rgba(13,34,53,.65); margin-top:6px; font-family:var(--f-body); font-weight:600;
+    }
+
+    /* ── CONTACT ───────────────────────────────────── */
+    #contact { background:var(--marine); position:relative; overflow:hidden; }
+    #contact::before {
+      content:'';
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse at 10% 50%, rgba(26,74,46,.3) 0%, transparent 60%),
+        radial-gradient(ellipse at 90% 20%, rgba(200,153,26,.08) 0%, transparent 50%);
+    }
+    .contact-grid {
+      display:grid; grid-template-columns:1fr 1.2fr;
+      gap:72px; position:relative; z-index:1;
+    }
+    .contact-info { display:flex; flex-direction:column; gap:28px; }
+    .contact-info .section-tag { color:var(--or); }
+    .contact-info .section-tag::before { background:var(--or); }
+    .contact-info .section-title { color:var(--white); }
+    .contact-info .section-desc { color:rgba(255,255,255,.55); }
+    .contact-block {
+      display:flex; gap:16px; align-items:flex-start;
+      padding:20px; background:rgba(255,255,255,.04);
+      border:1px solid rgba(200,153,26,.12); transition:all .3s;
+    }
+    .contact-block:hover { background:rgba(200,153,26,.06); border-color:rgba(200,153,26,.3); }
+    .contact-block-icon {
+      width:44px; height:44px; background:var(--or);
+      display:flex; align-items:center; justify-content:center;
+      font-size:20px; flex-shrink:0;
+    }
+    .contact-block-text h5 {
+      font-family:var(--f-body); font-weight:700; font-size:13px;
+      color:var(--white); margin-bottom:4px;
+    }
+    .contact-block-text p, .contact-block-text a {
+      font-size:13px; color:rgba(255,255,255,.5); line-height:1.6;
+    }
+    .contact-block-text a:hover { color:var(--or); }
+    .contact-form {
+      background:var(--white); padding:44px;
+    }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+    .fg { margin-bottom:16px; }
+    .fg label {
+      display:block; font-family:var(--f-body); font-weight:600;
+      font-size:11px; letter-spacing:.1em; text-transform:uppercase;
+      color:var(--gray); margin-bottom:8px;
+    }
+    .fg input, .fg select, .fg textarea {
+      width:100%; border:1.5px solid var(--ivoire2);
+      padding:12px 16px; font-family:var(--f-body);
+      font-size:14px; color:var(--text);
+      outline:none; transition:border-color .2s, box-shadow .2s;
+      background:var(--ivoire);
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus {
+      border-color:var(--or); box-shadow:0 0 0 3px rgba(200,153,26,.1);
+      background:var(--white);
+    }
+    .fg textarea { resize:vertical; min-height:120px; }
+    .form-submit {
+      width:100%; background:var(--marine); color:var(--white);
+      font-family:var(--f-body); font-weight:700; font-size:13px;
+      padding:16px; border:none; cursor:pointer;
+      letter-spacing:.1em; text-transform:uppercase;
+      transition:background .2s;
+    }
+    .form-submit:hover { background:var(--vert); }
+
+    /* ── FOOTER ────────────────────────────────────── */
+    footer {
+      background:var(--marine);
+      border-top:1px solid rgba(200,153,26,.15);
+      padding:72px 0 28px;
+    }
+    .footer-grid {
+      display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+      gap:52px; margin-bottom:52px;
+    }
+    .footer-brand { }
+    .footer-brand-logo {
+      display:flex; align-items:center; gap:12px; margin-bottom:20px;
+    }
+    .footer-seal {
+      width:50px; height:50px; background:var(--marine2);
+      border:2px solid var(--or); border-radius:50%;
+      display:flex; align-items:center; justify-content:center; font-size:22px;
+    }
+    .footer-brand-name {
+      font-family:var(--f-display); font-weight:700;
+      font-size:18px; color:var(--white); line-height:1.2;
+    }
+    .footer-brand-name span { color:var(--or); font-style:italic; }
+    .footer-brand p {
+      font-size:13px; line-height:1.75; color:rgba(255,255,255,.4);
+      max-width:280px;
+    }
+    .footer-unesco {
+      display:inline-flex; align-items:center; gap:8px;
+      background:rgba(200,153,26,.1); border:1px solid rgba(200,153,26,.2);
+      padding:8px 14px; margin-top:20px;
+      font-size:11px; color:var(--or-light); font-family:var(--f-body);
+      font-weight:600; letter-spacing:.08em;
+    }
+    .footer-col h5 {
+      font-family:var(--f-body); font-weight:700; font-size:11px;
+      letter-spacing:.14em; text-transform:uppercase;
+      color:rgba(255,255,255,.3); margin-bottom:20px;
+      padding-bottom:12px; border-bottom:1px solid rgba(200,153,26,.15);
+    }
+    .footer-col ul { display:flex; flex-direction:column; gap:10px; }
+    .footer-col ul li a {
+      font-size:13px; color:rgba(255,255,255,.55);
+      transition:color .2s; display:flex; align-items:center; gap:6px;
+    }
+    .footer-col ul li a::before { content:'›'; color:var(--or); }
+    .footer-col ul li a:hover { color:var(--or); }
+    .footer-bottom {
+      border-top:1px solid rgba(255,255,255,.06);
+      padding-top:28px;
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:14px;
+    }
+    .footer-bottom p { font-size:12px; color:rgba(255,255,255,.25); }
+    .footer-social { display:flex; gap:10px; }
+    .fsoc {
+      width:36px; height:36px; border:1px solid rgba(255,255,255,.1);
+      display:flex; align-items:center; justify-content:center;
+      font-size:16px; color:rgba(255,255,255,.4);
+      transition:all .2s; cursor:pointer;
+    }
+    .fsoc:hover { border-color:var(--or); color:var(--or); }
+
+    /* ── BACK TO TOP ───────────────────────────────── */
+    .btt {
+      position:fixed; bottom:28px; right:28px; z-index:800;
+      width:46px; height:46px; background:var(--or);
+      display:flex; align-items:center; justify-content:center;
+      font-size:20px; cursor:pointer; opacity:0; visibility:hidden;
+      transition:all .3s; box-shadow:0 6px 20px rgba(200,153,26,.4);
+    }
+    .btt.show { opacity:1; visibility:visible; }
+    .btt:hover { background:var(--or-dark); transform:translateY(-3px); }
+
+    /* Toast */
+    .toast {
+      position:fixed; bottom:88px; right:28px; z-index:9999;
+      background:var(--vert); color:white;
+      font-family:var(--f-body); font-weight:600; font-size:13px;
+      padding:14px 22px; box-shadow:0 8px 24px rgba(0,0,0,.2);
+      transform:translateX(140px); opacity:0; transition:all .4s;
+    }
+    .toast.show { transform:translateX(0); opacity:1; }
+
+    /* ── ANIMATIONS ────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(28px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeRight {
+      from { opacity:0; transform:translateX(40px); }
+      to { opacity:1; transform:translateX(0); }
+    }
+    .reveal { opacity:0; transform:translateY(32px); transition:opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ── RESPONSIVE ────────────────────────────────── */
+    @media(max-width:1024px) {
+      .hero-content { grid-template-columns:1fr; }
+      .hero-right { display:none; }
+      .maire-grid { grid-template-columns:1fr; gap:48px; }
+      .actu-grid { grid-template-columns:1fr 1fr; }
+      .actu-card.featured { grid-column:span 2; }
+      .services-grid { grid-template-columns:repeat(2,1fr); }
+      .chiffres-grid { grid-template-columns:repeat(3,1fr); }
+      .contact-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .mission-grid { grid-template-columns:1fr; }
+    }
+    @media(max-width:768px) {
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      nav .nav-cta { display:none; }
+      section { padding:64px 0; }
+      .actu-grid { grid-template-columns:1fr; }
+      .actu-card.featured { grid-column:auto; }
+      .tourisme-grid { grid-template-columns:1fr; }
+      .chiffres-grid { grid-template-columns:repeat(2,1fr); }
+      .form-row { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr; }
+      .topbar { display:none; }
+      .poles-label { padding:14px 18px; font-size:10px; }
+      .maire-parcours { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── PRELOADER ──────────────────────────────────────── -->
+<div class="preloader" id="preloader">
+  <div class="preloader-logo">Grand-Bassam</div>
+  <div class="preloader-sub">Patrimoine Mondial UNESCO • Côte d'Ivoire</div>
+  <div class="preloader-bar"><div class="preloader-fill"></div></div>
+</div>
+
+<!-- ─── TOP BAR ────────────────────────────────────────── -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <span>🇨🇮 République de Côte d'Ivoire</span>
+      <span>•</span>
+      <span>📅 Commune de Grand-Bassam</span>
+      <span>•</span>
+      <span>🏛️ Mairie : +225 27 21 30 10 65</span>
+    </div>
+    <div class="topbar-right">
+      <span class="lang-btn active">FR</span>
+      <span class="lang-btn">EN</span>
+      <div class="social-sm">
+        <a href="https://www.facebook.com/GrandBassamOfficiel/" target="_blank">f</a>
+        <a href="https://twitter.com/BassamMairie" target="_blank">𝕏</a>
+        <a href="#">▶</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── NAVBAR ──────────────────────────────────────────── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="nav-brand-seal">🏛️</div>
+      <div class="nav-brand-text">
+        <div class="city">Grand-Bassam</div>
+        <div class="sub">Ville Patrimoine Mondial UNESCO</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li class="nav-item">
+        <a href="#accueil">Grand-Bassam <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#">Histoire de la ville</a>
+          <a href="#">Présentation générale</a>
+          <a href="#">Communautés</a>
+          <a href="#">Carte géographique</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#maire">Mairie <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#maire">Mot du Maire</a>
+          <a href="#maire">Biographie du Maire</a>
+          <a href="#">Conseil Municipal</a>
+          <a href="#">Cabinet</a>
+          <a href="#">Mission et Organisation</a>
+          <div class="has-sub">
+            <a href="#">Services et attributions</a>
+            <div class="sub-dropdown">
+              <a href="#">Service Sociaux</a>
+              <a href="#">Service Technique</a>
+              <a href="#">Service Financier</a>
+              <a href="#">Actes administratifs</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#mission">Programme <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#">Plan d'action 2021</a>
+          <a href="#">Emploi et formation</a>
+          <a href="#">Bien-être des bassamois</a>
+          <a href="#">Promotion économique</a>
+          <a href="#">Développement durable</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#tourisme">Tourisme <span class="arrow">▾</span></a>
+        <div class="dropdown">
+          <a href="#">Sites touristiques</a>
+          <a href="#">Hôtels</a>
+          <a href="#">Restaurants</a>
+          <a href="#">Carte touristique</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="#actualites">Actualités</a></li>
+      <li class="nav-item"><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact">Services en ligne</a>
+    </div>
+    <div class="hamburger" id="ham"><span></span><span></span><span></span></div>
+  </div>
+  <div class="mobile-nav" id="mobnav">
+    <a href="#accueil" onclick="cm()">Grand-Bassam</a>
+    <a href="#maire" onclick="cm()">Mairie & Maire</a>
+    <a href="#mission" onclick="cm()">Programme</a>
+    <a href="#tourisme" onclick="cm()">Tourisme</a>
+    <a href="#actualites" onclick="cm()">Actualités</a>
+    <a href="#contact" onclick="cm()">Contact</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ────────────────────────────────────────────── -->
+<section class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Akwaba !!! — Bienvenue à Grand-Bassam</div>
+      <h1 class="hero-title">GRAND-<br><span class="italic">BASSAM</span></h1>
+      <div class="hero-subtitle">Première capitale de la Côte d'Ivoire</div>
+      <p class="hero-desc">Ville historique par excellence, cité coloniale emblématique, Grand-Bassam est la première ville ivoirienne inscrite au <strong>Patrimoine Mondial de l'UNESCO</strong> depuis 2012. Bienvenue dans notre cité d'histoire, de culture et d'avenir.</p>
+      <div class="hero-actions">
+        <a href="#maire" class="btn-gold">Mot du Maire →</a>
+        <a href="#tourisme" class="btn-outline-white">Découvrir la ville</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="unesco-card">
+        <div class="unesco-tag">🌍 Patrimoine Mondial</div>
+        <div class="unesco-title">Quartier historique inscrit à l'UNESCO</div>
+        <div class="unesco-year">2012</div>
+        <div class="unesco-sub">Année d'inscription au patrimoine mondial</div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="n">~120K</div><div class="l">Habitants</div></div>
+          <div class="hero-stat"><div class="n">40 km</div><div class="l">d'Abidjan</div></div>
+          <div class="hero-stat"><div class="n">1893</div><div class="l">Fondation</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>↓</span>Découvrir</div>
+</section>
+
+<!-- ─── PÔLES TICKER ─────────────────────────────────────── -->
+<div class="poles-band">
+  <div class="poles-inner">
+    <div class="poles-label">🏆 Pôles</div>
+    <div class="poles-track-wrap">
+      <div class="poles-track" id="ticker">
+        <div class="pole-item"><span class="picon">🎓</span><span class="pname">Pôle Éducatif</span></div>
+        <div class="pole-item"><span class="picon">🏖️</span><span class="pname">Pôle Touristique</span></div>
+        <div class="pole-item"><span class="picon">💼</span><span class="pname">Pôle Économique</span></div>
+        <div class="pole-item"><span class="picon">🎭</span><span class="pname">Pôle Culturel</span></div>
+        <div class="pole-item"><span class="picon">🌿</span><span class="pname">Développement Durable</span></div>
+        <div class="pole-item"><span class="picon">⚕️</span><span class="pname">Santé & Social</span></div>
+        <div class="pole-item"><span class="picon">🏗️</span><span class="pname">Urbanisme</span></div>
+        <!-- duplicate for seamless loop -->
+        <div class="pole-item"><span class="picon">🎓</span><span class="pname">Pôle Éducatif</span></div>
+        <div class="pole-item"><span class="picon">🏖️</span><span class="pname">Pôle Touristique</span></div>
+        <div class="pole-item"><span class="picon">💼</span><span class="pname">Pôle Économique</span></div>
+        <div class="pole-item"><span class="picon">🎭</span><span class="pname">Pôle Culturel</span></div>
+        <div class="pole-item"><span class="picon">🌿</span><span class="pname">Développement Durable</span></div>
+        <div class="pole-item"><span class="picon">⚕️</span><span class="pname">Santé & Social</span></div>
+        <div class="pole-item"><span class="picon">🏗️</span><span class="pname">Urbanisme</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── ACTUALITÉS ───────────────────────────────────────── -->
+<section id="actualites">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">L'Actualité en Continu</div>
+      <h2 class="section-title">Dernières <span class="it">nouvelles</span><br>de la commune</h2>
+      <div class="divider"></div>
+      <p class="section-desc">Restez informé des dernières nouvelles de la commune de Grand-Bassam et des actions du Conseil Municipal.</p>
+    </div>
+    <div class="actu-grid">
+      <div class="actu-card featured reveal">
+        <div class="actu-img">
+          <div style="width:100%;height:360px;background:linear-gradient(135deg,#1a4a2e,#2a6b42);display:flex;align-items:center;justify-content:center;font-size:80px;">🏛️</div>
+          <span class="actu-cat">Patrimoine</span>
+        </div>
+        <div class="actu-body">
+          <div class="actu-date">08 Avril 2026</div>
+          <h3 class="actu-title">Grand-Bassam : Moossou 2 célèbre le nouvel an Abouré sous le signe du leadership</h3>
+          <p class="actu-excerpt">Une célébration haute en couleurs marquée par la mobilisation de toutes les communautés de Grand-Bassam autour du renouveau et du leadership communautaire.</p>
+          <a href="#" class="actu-link">Lire l'article →</a>
+        </div>
+      </div>
+      <div class="actu-card reveal">
+        <div class="actu-img">
+          <div style="width:100%;height:200px;background:linear-gradient(135deg,#0d2235,#163448);display:flex;align-items:center;justify-content:center;font-size:50px;">🏥</div>
+          <span class="actu-cat">Santé</span>
+        </div>
+        <div class="actu-body">
+          <div class="actu-date">07 Avril 2026</div>
+          <h3 class="actu-title">Visite des infrastructures sanitaires par le Ministre de la santé</h3>
+          <a href="#" class="actu-link">Lire + →</a>
+        </div>
+      </div>
+      <div class="actu-card reveal">
+        <div class="actu-img">
+          <div style="width:100%;height:200px;background:linear-gradient(135deg,#8a6a0a,#c8991a);display:flex;align-items:center;justify-content:center;font-size:50px;">🛣️</div>
+          <span class="actu-cat">Infrastructure</span>
+        </div>
+        <div class="actu-body">
+          <div class="actu-date">07 Avril 2026</div>
+          <h3 class="actu-title">Inauguration du péage de l'autoroute Grand-Bassam–Assinie</h3>
+          <a href="#" class="actu-link">Lire + →</a>
+        </div>
+      </div>
+      <div class="actu-card reveal">
+        <div class="actu-img">
+          <div style="width:100%;height:200px;background:linear-gradient(135deg,#1a4a2e,#0d2235);display:flex;align-items:center;justify-content:center;font-size:50px;">🎓</div>
+          <span class="actu-cat">Éducation</span>
+        </div>
+        <div class="actu-body">
+          <div class="actu-date">02 Avril 2026</div>
+          <h3 class="actu-title">Remise de matériels scolaires aux élèves défavorisés de la commune</h3>
+          <a href="#" class="actu-link">Lire + →</a>
+        </div>
+      </div>
+      <div class="actu-card reveal">
+        <div class="actu-img">
+          <div style="width:100%;height:200px;background:linear-gradient(135deg,#2a0d35,#6a20c0);display:flex;align-items:center;justify-content:center;font-size:50px;">🤝</div>
+          <span class="actu-cat">Coopération</span>
+        </div>
+        <div class="actu-body">
+          <div class="actu-date">28 Mars 2026</div>
+          <h3 class="actu-title">Signature d'un accord de partenariat avec la ville de Bordeaux</h3>
+          <a href="#" class="actu-link">Lire + →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CHIFFRES CLÉS ─────────────────────────────────────── -->
+<div class="chiffres-band">
+  <div class="container">
+    <div class="chiffres-grid">
+      <div class="chiffre-item reveal">
+        <div class="chiffre-n">1893</div>
+        <div class="chiffre-l">Année de fondation</div>
+      </div>
+      <div class="chiffre-item reveal">
+        <div class="chiffre-n">2012</div>
+        <div class="chiffre-l">Inscription UNESCO</div>
+      </div>
+      <div class="chiffre-item reveal">
+        <div class="chiffre-n">120<span class="chiffre-unit">K</span></div>
+        <div class="chiffre-l">Habitants</div>
+      </div>
+      <div class="chiffre-item reveal">
+        <div class="chiffre-n">40<span class="chiffre-unit">km</span></div>
+        <div class="chiffre-l">D'Abidjan</div>
+      </div>
+      <div class="chiffre-item reveal">
+        <div class="chiffre-n">1<span class="chiffre-unit">re</span></div>
+        <div class="chiffre-l">Capitale de Côte d'Ivoire</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MAIRE ─────────────────────────────────────────────── -->
+<section id="maire">
+  <div class="container">
+    <div class="maire-grid">
+      <!-- Photo -->
+      <div class="maire-visual reveal">
+        <div class="maire-frame">
+          <div class="maire-photo-wrap">
+            <img src="data:image/jpeg;base64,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" alt="Jean-Louis Moulot – Maire de Grand-Bassam" class="maire-photo">
+            <div class="maire-photo-overlay">
+              <div class="maire-name-card">Jean-Louis Moulot</div>
+              <div class="maire-title-card">Maire de Grand-Bassam • Élu 2023</div>
+            </div>
+          </div>
+          <div class="gold-accent">🏛️</div>
+        </div>
+      </div>
+      <!-- Contenu -->
+      <div class="maire-content">
+        <div class="section-tag reveal">Le Maire de Grand-Bassam</div>
+        <h2 class="section-title reveal">Jean-Louis<br><span class="it">MOULOT</span></h2>
+        <div class="maire-mandate reveal">📅 Mandat Municipal 2023 – 2028</div>
+        <p class="maire-bio-text reveal">
+          <strong>Monsieur Jean-Louis Moulot</strong> est le Maire de la commune de Grand-Bassam, première capitale historique de la Côte d'Ivoire. Issu d'une formation supérieure en gestion et administration publique, il s'est consacré depuis plusieurs années au développement économique, social et culturel de Grand-Bassam.
+        </p>
+        <p class="maire-bio-text reveal">
+          Élu à la tête de la commune avec le mouvement <strong>« C'EST LE MOMENT »</strong>, il porte une vision ambitieuse pour faire de Grand-Bassam <em>« la porte de la Côte d'Ivoire nouvelle »</em> : un modèle de développement inclusif, de cohésion sociale, d'innovation et de vivre-ensemble.
+        </p>
+        <blockquote class="maire-quote reveal">
+          « C'est le moment d'impulser une nouvelle dynamique à notre Grand-Bassam. Ensemble, nous ferons de cette cité historique un modèle de développement pour les générations futures. »
+        </blockquote>
+        <div class="maire-parcours reveal">
+          <div class="parcours-item">
+            <div class="parcours-icon">🎓</div>
+            <div class="parcours-text">
+              <h5>Formation</h5>
+              <p>Diplômé en Gestion et Administration Publique. Expert en développement territorial.</p>
+            </div>
+          </div>
+          <div class="parcours-item">
+            <div class="parcours-icon">💼</div>
+            <div class="parcours-text">
+              <h5>Carrière</h5>
+              <p>Dirigeant d'entreprises, acteur du secteur privé ivoirien avant son engagement politique.</p>
+            </div>
+          </div>
+          <div class="parcours-item">
+            <div class="parcours-icon">🏆</div>
+            <div class="parcours-text">
+              <h5>Engagement</h5>
+              <p>Fondateur du mouvement citoyen « C'EST LE MOMENT » pour le développement de Grand-Bassam.</p>
+            </div>
+          </div>
+          <div class="parcours-item">
+            <div class="parcours-icon">🌍</div>
+            <div class="parcours-text">
+              <h5>Diplomatie</h5>
+              <p>Actif dans les coopérations internationales et les partenariats avec les villes étrangères.</p>
+            </div>
+          </div>
+        </div>
+        <div class="maire-actions reveal">
+          <a href="#" class="btn-gold">Lire la biographie complète →</a>
+          <a href="#" class="btn-outline-white" style="border-color:rgba(200,153,26,.4);color:rgba(255,255,255,.7)">Programme municipal</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MISSION ────────────────────────────────────────────── -->
+<section id="mission">
+  <div class="container">
+    <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto 0">
+      <div class="section-tag" style="justify-content:center">Notre Raison d'Être</div>
+      <h2 class="section-title">Comprendre notre <span class="it">mission</span></h2>
+      <div class="divider" style="margin:20px auto"></div>
+    </div>
+  </div>
+  <div style="max-width:1200px;margin:48px auto 0;padding:0 28px">
+    <div class="mission-grid">
+      <div class="mission-visual">
+        <div style="width:100%;height:500px;background:linear-gradient(160deg,#1a4a2e,#0d2235);display:flex;align-items:center;justify-content:center;font-size:100px;">🏙️</div>
+        <div class="mission-visual-overlay"></div>
+      </div>
+      <div class="mission-tabs reveal">
+        <div class="tab-btns">
+          <div class="tab-btn active" onclick="showTab(this,'vision')">Notre Vision</div>
+          <div class="tab-btn" onclick="showTab(this,'mission_t')">Notre Mission</div>
+          <div class="tab-btn" onclick="showTab(this,'objectifs')">Nos Objectifs</div>
+        </div>
+        <div class="tab-panel active" id="tab-vision">
+          <h4>La Vision « C'EST LE MOMENT »</h4>
+          <p>Notre ambition est de développer, tous ensemble, Grand-Bassam, cité historique, et d'en faire <strong>la porte de la Côte d'Ivoire nouvelle</strong> : un modèle de développement inclusif, de cohésion, d'innovations et de vivre-ensemble.</p>
+          <p>Ville historique, joyau culturel et religieux, nous voulons faire de Grand-Bassam une référence à l'échelle nationale et internationale, valorisant son patrimoine UNESCO tout en répondant aux défis du développement moderne.</p>
+        </div>
+        <div class="tab-panel" id="tab-mission_t">
+          <h4>Notre Mission Municipale</h4>
+          <p>Le mouvement « C'EST LE MOMENT » a été créé par les filles et fils de Grand-Bassam, de toutes sensibilités confondues, sans distinction d'ethnie, de classe sociale et politique.</p>
+          <p>Notre mission est d'assurer à chaque bassamois et bassamoise des services publics de qualité, une vie digne et des perspectives d'avenir concrètes.</p>
+        </div>
+        <div class="tab-panel" id="tab-objectifs">
+          <h4>Nos Objectifs Prioritaires</h4>
+          <ul>
+            <li>Prioriser l'emploi et la formation des jeunes, des femmes et des filles mères</li>
+            <li>Améliorer le bien-être des bassamoises et bassamois</li>
+            <li>Garantir un service municipal de qualité pour tous</li>
+            <li>Assurer la promotion économique de Grand-Bassam</li>
+            <li>Développer le tourisme balnéaire et d'affaires</li>
+            <li>Œuvrer au développement durable pour les générations futures</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES MUNICIPAUX ────────────────────────────────── -->
+<section id="services-section">
+  <div class="container">
+    <div class="services-intro reveal">
+      <div class="section-tag">Administration</div>
+      <h2 class="section-title">Services <span style="color:var(--or-light);font-style:italic">municipaux</span></h2>
+      <p class="section-desc">La Mairie de Grand-Bassam met à votre disposition un ensemble complet de services pour accompagner chaque citoyen dans ses démarches.</p>
+    </div>
+    <div class="services-grid">
+      <div class="serv-card reveal">
+        <div class="serv-icon">📋</div>
+        <div class="serv-name">État Civil</div>
+        <div class="serv-desc">Naissances, mariages, décès. Délivrance de tous vos actes d'état civil.</div>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-icon">🏗️</div>
+        <div class="serv-name">Urbanisme</div>
+        <div class="serv-desc">Permis de construire, plans d'occupation des sols, autorisations.</div>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-icon">💰</div>
+        <div class="serv-name">Service Financier</div>
+        <div class="serv-desc">Budget communal, fiscalité locale, paiement des taxes et redevances.</div>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-icon">⚕️</div>
+        <div class="serv-name">Action Sociale</div>
+        <div class="serv-desc">Aide aux familles, personnes âgées, personnes vulnérables.</div>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-icon">🎓</div>
+        <div class="serv-name">Éducation</div>
+        <div class="serv-desc">Gestion des écoles primaires, soutien scolaire, formations.</div>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-icon">🌿</div>
+        <div class="serv-name">Environnement</div>
+        <div class="serv-desc">Assainissement, collecte des ordures, espaces verts.</div>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-icon">🤝</div>
+        <div class="serv-name">Coopération</div>
+        <div class="serv-desc">Partenariats nationaux et internationaux, jumelages.</div>
+      </div>
+      <div class="serv-card reveal">
+        <div class="serv-icon">📜</div>
+        <div class="serv-name">Inhumation</div>
+        <div class="serv-desc">Gestion des cimetières et services funéraires de la commune.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TOURISME ───────────────────────────────────────────── -->
+<section id="tourisme">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:56px">
+      <div class="reveal">
+        <div class="section-tag">Découvrir Grand-Bassam</div>
+        <h2 class="section-title">Destination <span class="it">tourisme</span></h2>
+        <div class="divider"></div>
+      </div>
+      <a href="#" class="btn-gold reveal">Voir la carte touristique →</a>
+    </div>
+    <div class="tourisme-grid">
+      <div class="tour-card reveal">
+        <div class="tour-img">
+          <div class="tour-img-icon">🏛️</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-tag">Patrimoine UNESCO</div>
+          <h3 class="tour-name">Quartier Historique</h3>
+          <p class="tour-desc">Le cœur colonial de Grand-Bassam, inscrit au Patrimoine Mondial de l'UNESCO depuis 2012. Maisons coloniales, comptoirs commerciaux et architecture unique.</p>
+          <a href="#" class="tour-link">Découvrir →</a>
+        </div>
+      </div>
+      <div class="tour-card reveal">
+        <div class="tour-img" style="background:linear-gradient(135deg,#0d2235,#1a6e9a)">
+          <div class="tour-img-icon">🏖️</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-tag">Balnéaire</div>
+          <h3 class="tour-name">Plages de Grand-Bassam</h3>
+          <p class="tour-desc">Des plages de sable doré bordant l'océan Atlantique, idéales pour la détente et les sports nautiques. Le paradis balnéaire de la Côte d'Ivoire.</p>
+          <a href="#" class="tour-link">Découvrir →</a>
+        </div>
+      </div>
+      <div class="tour-card reveal">
+        <div class="tour-img" style="background:linear-gradient(135deg,#2a0d35,#8a2090)">
+          <div class="tour-img-icon">🎭</div>
+        </div>
+        <div class="tour-body">
+          <div class="tour-tag">Culture & Art</div>
+          <h3 class="tour-name">Musée du Costume</h3>
+          <p class="tour-desc">Collections ethnographiques uniques retraçant la richesse des traditions vestimentaires ivoiriennes à travers les âges.</p>
+          <a href="#" class="tour-link">Découvrir →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="reveal">
+          <div class="section-tag">Nous Joindre</div>
+          <h2 class="section-title" style="color:var(--white)">Contactez la<br><span style="color:var(--or-light);font-style:italic">Mairie</span></h2>
+          <div class="divider"></div>
+          <p class="section-desc">Notre équipe est à votre écoute pour répondre à toutes vos questions et vous accompagner dans vos démarches administratives.</p>
+        </div>
+        <div class="contact-block reveal">
+          <div class="contact-block-icon">📍</div>
+          <div class="contact-block-text">
+            <h5>Adresse</h5>
+            <p>Mairie de Grand-Bassam<br>Quartier administratif, Grand-Bassam<br>Région des Comoé, Côte d'Ivoire</p>
+          </div>
+        </div>
+        <div class="contact-block reveal">
+          <div class="contact-block-icon">📞</div>
+          <div class="contact-block-text">
+            <h5>Téléphone</h5>
+            <a href="tel:+22527213010">+225 27 21 30 10 65</a>
+          </div>
+        </div>
+        <div class="contact-block reveal">
+          <div class="contact-block-icon">📧</div>
+          <div class="contact-block-text">
+            <h5>Email</h5>
+            <a href="mailto:contact@villedegrandbassam.ci">contact@villedegrandbassam.ci</a>
+          </div>
+        </div>
+        <div class="contact-block reveal">
+          <div class="contact-block-icon">🕐</div>
+          <div class="contact-block-text">
+            <h5>Horaires d'ouverture</h5>
+            <p>Lundi – Vendredi : 07h30 – 17h00<br>Samedi : 08h00 – 12h00</p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3 style="font-family:var(--f-display);font-size:24px;color:var(--marine);margin-bottom:6px">Envoyer un message</h3>
+        <p style="font-size:13px;color:var(--gray);margin-bottom:28px">Notre équipe vous répondra sous 48h ouvrables.</p>
+        <div class="form-row">
+          <div class="fg"><label>Nom complet *</label><input type="text" placeholder="Votre nom"></div>
+          <div class="fg"><label>Téléphone</label><input type="tel" placeholder="+225 00 00 00 00"></div>
+        </div>
+        <div class="fg"><label>Email *</label><input type="email" placeholder="votre@email.com"></div>
+        <div class="fg">
+          <label>Objet de la demande</label>
+          <select>
+            <option value="">Sélectionnez...</option>
+            <option>État civil – Acte de naissance</option>
+            <option>État civil – Acte de mariage</option>
+            <option>Urbanisme – Permis de construire</option>
+            <option>Service social</option>
+            <option>Renseignement général</option>
+            <option>Partenariat / Coopération</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message *</label><textarea placeholder="Décrivez votre demande..."></textarea></div>
+        <button class="form-submit" onclick="submitForm()">Envoyer la demande</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-logo">
+          <div class="footer-seal">🏛️</div>
+          <div>
+            <div class="footer-brand-name">Ville de<br><span>Grand-Bassam</span></div>
+          </div>
+        </div>
+        <p>Première capitale de la Côte d'Ivoire. Première ville ivoirienne inscrite au Patrimoine Mondial de l'UNESCO. Sous la direction du Maire Jean-Louis Moulot.</p>
+        <div class="footer-unesco">🌍 Patrimoine Mondial UNESCO depuis 2012</div>
+        <div class="footer-social" style="margin-top:20px">
+          <a href="https://www.facebook.com/GrandBassamOfficiel/" target="_blank" class="fsoc">f</a>
+          <a href="https://twitter.com/BassamMairie" target="_blank" class="fsoc">𝕏</a>
+          <a href="#" class="fsoc">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Grand-Bassam</h5>
+        <ul>
+          <li><a href="#">Histoire</a></li>
+          <li><a href="#">Présentation</a></li>
+          <li><a href="#">Communautés</a></li>
+          <li><a href="#">Carte géographique</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Mairie</h5>
+        <ul>
+          <li><a href="#maire">Mot du Maire</a></li>
+          <li><a href="#maire">Biographie</a></li>
+          <li><a href="#">Conseil Municipal</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Partenariats</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Liens Utiles</h5>
+        <ul>
+          <li><a href="#tourisme">Tourisme</a></li>
+          <li><a href="#actualites">Actualités</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Actes administratifs</a></li>
+          <li><a href="#">Plan d'action</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Ville de Grand-Bassam — Mairie de Grand-Bassam. Tous droits réservés.</p>
+      <p>🇨🇮 République de Côte d'Ivoire — Grand-Bassam, Patrimoine Mondial UNESCO</p>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<div class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Message envoyé avec succès !</div>
+
+<script>
+  // Preloader
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('preloader').classList.add('done'), 1600);
+  });
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', scrollY > 80);
+    document.getElementById('btt').classList.toggle('show', scrollY > 400);
+  });
+
+  // Hamburger
+  const ham = document.getElementById('ham');
+  const mobnav = document.getElementById('mobnav');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('active');
+    mobnav.classList.toggle('open');
+  });
+  function cm() {
+    ham.classList.remove('active');
+    mobnav.classList.remove('open');
+  }
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Tabs
+  function showTab(btn, id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  // Form
+  function submitForm() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Lang toggle
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.lang-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+    });
+  });
+
+  // Counter animation
+  function animateCount(el, target, suffix='') {
+    let start = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = Math.floor(start).toLocaleString() + suffix;
+    }, 25);
+  }
+  const cObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('[data-count]').forEach(el => {
+          animateCount(el, +el.dataset.count, el.dataset.suffix||'');
+        });
+        cObs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('.chiffres-grid').forEach(el => cObs.observe(el));
+</script>
+</body>
+</html>
